@@ -1,15 +1,448 @@
 <!doctype html>
-<html>
+<html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=https://lovelogic.ru/artkristina/">
-  <link rel="canonical" href="https://lovelogic.ru/artkristina/">
-  <script>
-    window.location.replace("https://lovelogic.ru/artkristina/");
-  </script>
-  <title>Redirect</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Кристина Гундлах — живопись, графика и книжная иллюстрация. Картины, доступные для покупки, биография и контакты художницы.">
+  <title>Кристина Гундлах — картины</title>
+  <style>
+    :root {
+      --text: #191919;
+      --muted: #656565;
+      --gold: #a47d3a;
+      --gold-dark: #866329;
+      --line: #e6e2db;
+      --width: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: #fff;
+      font: 16.8px/1.6 Inter, Arial, sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #d52575;
+      outline-offset: 4px;
+    }
+    .wrap { width: min(var(--width), calc(100% - 48px)); margin-inline: auto; }
+    .skip { position: absolute; top: -100px; left: 12px; z-index: 20; padding: 10px; background: white; }
+    .skip:focus { top: 10px; }
+
+    /* Меню: три якорных ссылки на разделы лендинга */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      min-height: 65px;
+      font-weight: 500;
+    }
+    .site-nav a { text-decoration: none; padding: 12px 0; white-space: nowrap; }
+    .site-nav a:hover { color: var(--gold-dark); text-decoration: underline; text-underline-offset: 6px; }
+
+    /* Каталог */
+    .catalog-section { padding: 58px 0 62px; }
+    h1 {
+      margin: 0 0 24px;
+      font-size: clamp(29px, 5vw, 40px);
+      line-height: 1.18;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: -.025em;
+    }
+    .intro {
+      max-width: 620px;
+      margin: 0 auto 42px;
+      color: var(--muted);
+      font-size: 19px;
+      text-align: center;
+    }
+    .catalog {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px 24px;
+      align-items: start;
+    }
+    .artwork { text-align: center; min-width: 0; }
+    .artwork img { display: block; width: 100%; height: auto; }
+    .artwork-caption {
+      margin: 17px 0 0;
+      color: var(--muted);
+      font: 400 14px/1.55 Manrope, Arial, sans-serif;
+    }
+    .artwork-price { margin: 12px 0 15px; font-size: 18px; font-weight: 700; }
+    .purchase {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 11px 33px;
+      border-radius: 25px;
+      color: #fff;
+      background: var(--gold);
+      font: 700 16px/1.5 Manrope, Arial, sans-serif;
+      text-decoration: none;
+    }
+    .purchase:hover { background: var(--gold-dark); }
+    .artwork-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 11px 26px;
+      border-radius: 25px;
+      font: 700 16px/1.5 Manrope, Arial, sans-serif;
+    }
+    .artwork-status.sold { background: #eeece8; color: #55514a; }
+    .artwork-status.reserved {
+      display: block;
+      min-height: auto;
+      padding: 0;
+      margin: 0 0 10px;
+      color: var(--gold-dark);
+      font-size: 15px;
+    }
+    .artwork-caption + .artwork-status.sold { margin-top: 15px; }
+
+
+    /* Об авторе */
+    .about-section { border-top: 1px solid var(--line); padding: 66px 0; }
+    .section-heading {
+      margin: 0 0 32px;
+      font-size: clamp(30px, 5vw, 38px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -.025em;
+      text-align: center;
+    }
+    .bio-top {
+      display: grid;
+      grid-template-columns: minmax(180px, 265px) 1fr;
+      gap: 30px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .portrait {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 2px;
+    }
+    .bio p { margin: 0 0 17px; }
+    .bio p:last-child { margin-bottom: 0; }
+    .bio-top .intro-text { align-self: center; }
+
+    /* Список публикаций */
+    .press { margin-top: 48px; }
+    .press h3 { margin: 0 0 12px; font-size: 27px; font-weight: 600; line-height: 1.22; }
+    .press-list { margin: 0; padding: 0; list-style: none; }
+    .press-list li { padding: 19px 0; border-bottom: 1px solid var(--line); }
+    .press-list li:last-child { border-bottom: 0; }
+    .press-source { font-weight: 700; }
+    .press-list p { margin: 4px 0; }
+    .press-link { display: inline-block; margin-top: 4px; color: var(--gold-dark); text-underline-offset: 4px; }
+    .press-link:hover { color: var(--text); }
+
+    /* Контакты */
+    .contact-section { padding: 60px 0 64px; background: #f7f5f1; }
+    .contact-section .section-heading { margin-bottom: 27px; }
+    .contact-list {
+      display: grid;
+      gap: 18px;
+      max-width: 470px;
+      margin: 0 auto;
+    }
+    .contact-row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid #ded9d1;
+    }
+    .contact-label { color: var(--muted); font-weight: 500; }
+    .contact-link {
+      color: var(--text);
+      text-underline-offset: 4px;
+      overflow-wrap: anywhere;
+      text-align: right;
+    }
+    .email-toggle {
+      color: var(--gold-dark);
+      font: 600 16px/1.4 Inter, Arial, sans-serif;
+      border: 0;
+      padding: 0;
+      background: none;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+    footer { padding: 27px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+    @media (max-width: 600px) {
+      html { scroll-padding-top: 68px; }
+      .wrap { width: calc(100% - 32px); }
+      .site-nav { min-height: 55px; gap: 22px; font-size: 15px; }
+      .catalog-section { padding: 36px 0 48px; }
+      .intro { font-size: 17px; margin-bottom: 32px; }
+      .catalog { grid-template-columns: 1fr; gap: 32px; }
+      .artwork img { max-width: 400px; margin-inline: auto; }
+      .about-section { padding: 44px 0; }
+      .section-heading { margin-bottom: 24px; }
+      .bio-top { grid-template-columns: 1fr; gap: 23px; margin-bottom: 17px; }
+      .portrait { max-width: 400px; margin-inline: auto; }
+      .press { margin-top: 36px; }
+      .contact-section { padding: 44px 0 50px; }
+      .contact-row { flex-wrap: wrap; gap: 5px 16px; }
+      .contact-link { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
 </head>
 <body>
-  <p>Переход на <a href="https://lovelogic.ru/artkristina/">lovelogic.ru/artkristina/</a></p>
+  <a class="skip" href="#buy">Перейти к содержимому</a>
+  <header class="site-header">
+    <nav class="site-nav wrap" aria-label="Основное меню">
+      <a href="#buy">Купить</a>
+      <a href="#about">Об авторе</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="catalog-section" id="buy">
+      <div class="wrap">
+        <h1>КАТАЛОГ КАРТИН</h1>
+        <p class="intro">Если работы, которая вам понравилась, нет в каталоге, в некоторых случаях можно сделать авторскую копию.</p>
+
+        <!-- Для новой работы скопируйте article: измените картинку, название, цену
+             и Telegram-ссылку с URL-кодированным текстом «Хочу купить картину ...». -->
+        <section class="catalog" aria-label="Каталог картин">
+      <article class="artwork">
+        <img src="images/mirror.jpg" width="763" height="1024" alt="Зеркало" loading="eager" decoding="async">
+        <p class="artwork-caption">Зеркало. Холст/акрил. 60х80 см</p>
+        <p class="artwork-price">54 000 р.</p>
+        <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%97%D0%B5%D1%80%D0%BA%D0%B0%D0%BB%D0%BE%22" aria-label="Купить: Зеркало">Купить</a>
+      </article>
+
+      <article class="artwork">
+        <img src="images/comb.jpg" width="763" height="1024" alt="Гребень" loading="eager" decoding="async">
+        <p class="artwork-caption">Гребень. Холст/акрил. 60х80 см</p>
+        <p class="artwork-price">54 000 р.</p>
+        <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%93%D1%80%D0%B5%D0%B1%D0%B5%D0%BD%D1%8C%22" aria-label="Купить: Гребень">Купить</a>
+      </article>
+
+      <article class="artwork">
+        <img src="images/kokoshnik.jpg" width="768" height="1024" alt="Кокошник" loading="lazy" decoding="async">
+        <p class="artwork-caption">Кокошник. Холст/акрил. 60х80 см</p>
+        <p class="artwork-price">48 000 р.</p>
+        <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%9A%D0%BE%D0%BA%D0%BE%D1%88%D0%BD%D0%B8%D0%BA%22" aria-label="Купить: Кокошник">Купить</a>
+      </article>
+
+      <article class="artwork">
+        <img src="images/firebird-feather.jpg" width="500" height="662" alt="Перо Жар-птицы" loading="lazy" decoding="async">
+        <p class="artwork-caption">Перо Жар-птицы. Холст/акрил. 60х80 см</p>
+        <p class="artwork-price">48 000 р.</p>
+        <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%9F%D0%B5%D1%80%D0%BE%20%D0%96%D0%B0%D1%80-%D0%BF%D1%82%D0%B8%D1%86%D1%8B%22" aria-label="Купить: Перо Жар-птицы">Купить</a>
+      </article>
+
+      <article class="artwork">
+        <img src="images/zhar-ptiza.webp" width="895" height="1200" alt="Жар-птица" loading="lazy" decoding="async">
+        <p class="artwork-caption">Жар-птица. Холст/акрил. 60х80 см</p>
+        <span class="artwork-status sold">Продано</span>
+      </article>
+
+      <article class="artwork">
+        <img src="images/vasilisa.jpg" width="500" height="761" alt="Василиса Прекрасная" loading="lazy" decoding="async">
+        <p class="artwork-caption">Василиса Прекрасная. Холст/акрил. 60х90 см</p>
+        <p class="artwork-price">84 000 р.</p>
+        <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D1%81%D0%B0%20%D0%9F%D1%80%D0%B5%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D0%B0%D1%8F%22" aria-label="Купить: Василиса Прекрасная">Купить</a>
+      </article>
+
+      <article class="artwork">
+        <img src="images/mountain-mistress.jpg" width="500" height="652" alt="Хозяйка Медной горы" loading="lazy" decoding="async">
+        <p class="artwork-caption">Хозяйка Медной горы. Холст/акрил. 60х80 см</p>
+        <p class="artwork-price">84 000 р.</p>
+        <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%A5%D0%BE%D0%B7%D1%8F%D0%B9%D0%BA%D0%B0%20%D0%9C%D0%B5%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%B3%D0%BE%D1%80%D1%8B%22" aria-label="Купить: Хозяйка Медной горы">Купить</a>
+      </article>
+
+      <article class="artwork">
+        <img src="images/spindle.jpg" width="500" height="670" alt="Веретено" loading="lazy" decoding="async">
+        <p class="artwork-caption">Веретено. Холст/акрил. 60х90 см</p>
+        <p class="artwork-price">48 000 р.</p>
+        <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%92%D0%B5%D1%80%D0%B5%D1%82%D0%B5%D0%BD%D0%BE%22" aria-label="Купить: Веретено">Купить</a>
+      </article>
+
+      <article class="artwork">
+        <img src="images/fox.jpg" width="500" height="670" alt="Лиса" loading="lazy" decoding="async">
+        <p class="artwork-caption">Лиса. Холст/акрил. 60х80 см</p>
+        <p class="artwork-price">72 000 р.</p>
+        <span class="artwork-status sold">Продано</span>
+      </article>
+
+      <article class="artwork">
+        <img src="images/spring.jpg" width="683" height="1024" alt="Весна" loading="lazy" decoding="async">
+        <p class="artwork-caption">Весна. Бумага/акрил. 60х80 см</p>
+        <p class="artwork-price">58 000 р.</p>
+        <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%92%D0%B5%D1%81%D0%BD%D0%B0%22" aria-label="Купить: Весна">Купить</a>
+      </article>
+
+      <article class="artwork">
+        <img src="images/star-2.jpg" width="683" height="1024" alt="Звезда 2" loading="lazy" decoding="async">
+        <p class="artwork-caption">Звезда 2. Бумага/акрил. 60х80 см</p>
+        <p class="artwork-price">58 000 р.</p>
+        <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%97%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%202%22" aria-label="Купить: Звезда 2">Купить</a>
+      </article>
+
+      <article class="artwork">
+        <img src="images/ushanka.jpg" width="683" height="1024" alt="Ушанка" loading="lazy" decoding="async">
+        <p class="artwork-caption">Ушанка. Бумага/акрил. 60х180 см</p>
+        <p class="artwork-price">58 000 р.</p>
+        <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%A3%D1%88%D0%B0%D0%BD%D0%BA%D0%B0%22" aria-label="Купить: Ушанка">Купить</a>
+      </article>
+
+      <article class="artwork">
+        <img src="images/landscape-1.jpg" width="500" height="750" alt="Пейзаж 1" loading="lazy" decoding="async">
+        <p class="artwork-caption">Пейзаж 1. Холст/акрил. 60х80 см</p>
+        <p class="artwork-price">97 000 р.</p>
+        <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%9F%D0%B5%D0%B9%D0%B7%D0%B0%D0%B6%201%22" aria-label="Купить: Пейзаж 1">Купить</a>
+      </article>
+
+      <article class="artwork">
+        <img src="images/abstract-1.jpg" width="300" height="300" alt="Абстракция 1" loading="lazy" decoding="async">
+        <p class="artwork-caption">Абстракция 1. Холст/акрил. 100х100 см</p>
+        <p class="artwork-price">180 000 р.</p>
+        <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%90%D0%B1%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%86%D0%B8%D1%8F%201%22" aria-label="Купить: Абстракция 1">Купить</a>
+      </article>
+
+      <article class="artwork">
+        <img src="images/landscape-2.jpg" width="500" height="927" alt="Пейзаж 2" loading="lazy" decoding="async">
+        <p class="artwork-caption">Пейзаж 2. Холст/акрил. 110х60 см</p>
+        <p class="artwork-price">120 000 р.</p>
+        <p class="artwork-status reserved">Забронировано</p>
+        <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%9F%D0%B5%D0%B9%D0%B7%D0%B0%D0%B6%202%22" aria-label="Купить: Пейзаж 2">Купить</a>
+      </article>
+      
+        </section>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="wrap">
+        <h2 class="section-heading">Об авторе</h2>
+        <div class="bio">
+          <div class="bio-top">
+            <img class="portrait" src="images/kristina-gundlakh.webp" width="640" height="640" alt="Кристина Гундлах с картиной" loading="lazy" decoding="async">
+            <div class="intro-text">
+              <p><strong>Кристина Гундлах</strong> занимается живописью, графикой и книжной иллюстрацией, создает инсталляции и перформансы.</p>
+              <p>Работает как с небольшими форматами, так и с крупными полотнами до двух метров, ее работы находятся в частных коллекциях в России и за рубежом.</p>
+            </div>
+          </div>
+          <p>Среди живописных серий Кристины — <em>Simply Russian</em>, <em>Twelve</em> (двенадцать индийских богов), <em>Mexico</em>, <em>Simply Russian 2</em>, «Просто Абстракция» и другие.</p>
+          <p>В декабре 2026 года в московском арт-пространстве «Хлебозавод № 9» прошла выставка Кристины «Красота спасет миф», в которой через образы героинь русских сказок художница исследует красоту как дар и испытание.</p>
+          <p>С 2016 по 2020 год Кристина провела более десяти выставок, в том числе персональных. Среди них — <em>Bowie Overlife</em> в культурном пространстве «Лавка-Лавка», <em>Simply Russian</em> в «Мега Химки» и другие.</p>
+          <p>В 2020–2022 годах Кристина создала более 100 иллюстраций для книги Криса Девоншира-Эллиса <em>The Optimistic Kingfisher</em>, изображающих животных, растения и пейзажи Шри-Ланки. В 2024 году иллюстрировала книгу Елизаветы Тюкаемой «Ять».</p>
+          <p>В разные годы Кристина также проводила художественные акции и перформансы. Один из них — «Картина на карантине» (2020): художница прошла по центру Москвы с двухметровым полотном в первые дни самоизоляции.</p>
+          <p>В 2005 году вместе со Свеном Гундлахом Кристина создала инсталляцию «Утроба мечты» для выставки в московском Е.К. АртБюро.</p>
+        </div>
+
+        <div class="press">
+          <h3>СМИ об авторе</h3>
+          <ul class="press-list">
+            <li>
+              <span class="press-source">Афиша.ру · 2026</span>
+              <p>Выставка в Москве: Кристина Гундлах, «Красота спасет миф»</p>
+              <a class="press-link" href="https://www.afisha.ru/exhibition/kristina-gundlah-krasota-spaset-mif-1017005/">Читать материал →</a>
+            </li>
+            <li>
+              <span class="press-source">Инфо24 · 2026</span>
+              <p>«Проклятье красоты»: в Москве откроется выставка о героинях русских сказок</p>
+              <a class="press-link" href="https://info24.ru/news/proklyate-krasoty-v-moskve-otkroetsya-vystavka-o-geroinyah-russkih-skazok.html">Читать материал →</a>
+            </li>
+            <li>
+              <span class="press-source">Блокнот.ру · 2026</span>
+              <p>Красота — это проклятье? В Москве пройдет необычная выставка живописи</p>
+              <a class="press-link" href="https://bloknot.ru/kul-tura/krasota-eto-proklyate-v-moskve-projdet-neobychnaya-vystavka-zhivopisi-1552781.html">Читать материал →</a>
+            </li>
+            <li>
+              <span class="press-source">Культура.РФ · 2023</span>
+              <p>Кристина Гундлах среди участников выставочного проекта «Эстетика экологии. Осознанность»</p>
+              <a class="press-link" href="https://www.culture.ru/events/3639873/nenoch-iskusstv-v-nemuzeimusora">О проекте →</a>
+            </li>
+            <li>
+              <span class="press-source">Инфо24 · 2020</span>
+              <p>«Картина на карантине» — о перформансе Кристины Гундлах в центре Москвы</p>
+              <a class="press-link" href="https://info24.ru/news/kartina-na-karantine-hudozhnica-provela-akciju-v-centre-moskvy.html">Читать материал →</a>
+            </li>
+            <li>
+              <span class="press-source">Коммерсантъ Weekend · 2005</span>
+              <p>«Утроба мечты» — Свен Гундлах и Кристина Гундлах</p>
+              <a class="press-link" href="https://www.kommersant.ru/doc/553669">Читать материал →</a>
+            </li>
+            <li>
+              <span class="press-source">Независимая газета · 2005</span>
+              <p>О выставке «Утроба мечты» в Е.К. АртБюро</p>
+              <a class="press-link" href="https://www.ng.ru/accent/2005-03-18/14_bond.html">Читать материал →</a>
+            </li>
+            <li>
+              <span class="press-source">Russian Art Archive Network</span>
+              <p>«Утроба мечты», Кристина и Свен Гундлах, Е.К. АртБюро, Москва, 2005</p>
+              <a class="press-link" href="https://russianartarchive.net/en/catalogue/event/EXTS">Архив проекта →</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contacts">
+      <div class="wrap">
+        <h2 class="section-heading">Контакты</h2>
+        <div class="contact-list">
+          <div class="contact-row">
+            <span class="contact-label">Telegram для связи</span>
+            <a class="contact-link" href="https://t.me/onlinekristina">@onlinekristina</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">Telegram-канал автора</span>
+            <a class="contact-link" href="https://t.me/etoohra">@etoohra</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">E-mail</span>
+            <button type="button" class="email-toggle" id="reveal-email" aria-controls="email-address" aria-expanded="false">Показать e-mail</button>
+            <a class="contact-link" id="email-address" hidden></a>
+            <noscript>Включите JavaScript для показа адреса.</noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>2026 © Кристина Гундлах</footer>
+
+  <script>
+    // Простая защита от массового сбора email-адресов:
+    // адрес собирается и вставляется в DOM только по явному действию посетителя.
+    // Это не CAPTCHA и не защита от продвинутых ботов.
+    const reveal = document.getElementById('reveal-email');
+    const emailLink = document.getElementById('email-address');
+    reveal.addEventListener('click', () => {
+      const address = ['lovelogic', 'yandex.ru'].join(String.fromCharCode(64));
+      emailLink.textContent = address;
+      emailLink.href = 'mailto:' + address;
+      emailLink.hidden = false;
+      reveal.setAttribute('aria-expanded', 'true');
+      reveal.hidden = true;
+      emailLink.focus();
+    }, { once: true });
+  </script>
 </body>
 </html>
