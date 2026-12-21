@@ -94,26 +94,6 @@
       text-decoration: none;
     }
     .purchase:hover { background: var(--gold-dark); }
-    .artwork-status {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 11px 26px;
-      border-radius: 25px;
-      font: 700 16px/1.5 Manrope, Arial, sans-serif;
-    }
-    .artwork-status.sold { background: #eeece8; color: #55514a; }
-    .artwork-status.reserved {
-      display: block;
-      min-height: auto;
-      padding: 0;
-      margin: 0 0 10px;
-      color: var(--gold-dark);
-      font-size: 15px;
-    }
-    .artwork-caption + .artwork-status.sold { margin-top: 15px; }
-
 
     /* Об авторе */
     .about-section { border-top: 1px solid var(--line); padding: 66px 0; }
@@ -202,8 +182,6 @@
       .portrait { max-width: 400px; margin-inline: auto; }
       .press { margin-top: 36px; }
       .contact-section { padding: 44px 0 50px; }
-      .contact-row { flex-wrap: wrap; gap: 5px 16px; }
-      .contact-link { text-align: left; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -221,7 +199,7 @@
   <main>
     <section class="catalog-section" id="buy">
       <div class="wrap">
-        <h1>КАТАЛОГ КАРТИН</h1>
+        <h1>ЭТИ РАБОТЫ МОЖНО КУПИТЬ</h1>
         <p class="intro">Если работы, которая вам понравилась, нет в каталоге, в некоторых случаях можно сделать авторскую копию.</p>
 
         <!-- Для новой работы скопируйте article: измените картинку, название, цену
@@ -256,12 +234,6 @@
       </article>
 
       <article class="artwork">
-        <img src="images/zhar-ptiza.webp" width="895" height="1200" alt="Жар-птица" loading="lazy" decoding="async">
-        <p class="artwork-caption">Жар-птица. Холст/акрил. 60х80 см</p>
-        <span class="artwork-status sold">Продано</span>
-      </article>
-
-      <article class="artwork">
         <img src="images/vasilisa.jpg" width="500" height="761" alt="Василиса Прекрасная" loading="lazy" decoding="async">
         <p class="artwork-caption">Василиса Прекрасная. Холст/акрил. 60х90 см</p>
         <p class="artwork-price">84 000 р.</p>
@@ -286,27 +258,27 @@
         <img src="images/fox.jpg" width="500" height="670" alt="Лиса" loading="lazy" decoding="async">
         <p class="artwork-caption">Лиса. Холст/акрил. 60х80 см</p>
         <p class="artwork-price">72 000 р.</p>
-        <span class="artwork-status sold">Продано</span>
+        <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%9B%D0%B8%D1%81%D0%B0%22" aria-label="Купить: Лиса">Купить</a>
       </article>
 
       <article class="artwork">
         <img src="images/spring.jpg" width="683" height="1024" alt="Весна" loading="lazy" decoding="async">
         <p class="artwork-caption">Весна. Бумага/акрил. 60х80 см</p>
-        <p class="artwork-price">58 000 р.</p>
+        <p class="artwork-price">38 000 р.</p>
         <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%92%D0%B5%D1%81%D0%BD%D0%B0%22" aria-label="Купить: Весна">Купить</a>
       </article>
 
       <article class="artwork">
         <img src="images/star-2.jpg" width="683" height="1024" alt="Звезда 2" loading="lazy" decoding="async">
         <p class="artwork-caption">Звезда 2. Бумага/акрил. 60х80 см</p>
-        <p class="artwork-price">58 000 р.</p>
+        <p class="artwork-price">38 000 р.</p>
         <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%97%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%202%22" aria-label="Купить: Звезда 2">Купить</a>
       </article>
 
       <article class="artwork">
         <img src="images/ushanka.jpg" width="683" height="1024" alt="Ушанка" loading="lazy" decoding="async">
         <p class="artwork-caption">Ушанка. Бумага/акрил. 60х180 см</p>
-        <p class="artwork-price">58 000 р.</p>
+        <p class="artwork-price">38 000 р.</p>
         <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%A3%D1%88%D0%B0%D0%BD%D0%BA%D0%B0%22" aria-label="Купить: Ушанка">Купить</a>
       </article>
 
@@ -328,7 +300,6 @@
         <img src="images/landscape-2.jpg" width="500" height="927" alt="Пейзаж 2" loading="lazy" decoding="async">
         <p class="artwork-caption">Пейзаж 2. Холст/акрил. 110х60 см</p>
         <p class="artwork-price">120 000 р.</p>
-        <p class="artwork-status reserved">Забронировано</p>
         <a class="purchase" href="https://t.me/onlinekristina?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%83%20%22%D0%9F%D0%B5%D0%B9%D0%B7%D0%B0%D0%B6%202%22" aria-label="Купить: Пейзаж 2">Купить</a>
       </article>
       
@@ -348,11 +319,8 @@
             </div>
           </div>
           <p>Среди живописных серий Кристины — <em>Simply Russian</em>, <em>Twelve</em> (двенадцать индийских богов), <em>Mexico</em>, <em>Simply Russian 2</em>, «Просто Абстракция» и другие.</p>
-          <p>В декабре 2026 года в московском арт-пространстве «Хлебозавод № 9» прошла выставка Кристины «Красота спасет миф», в которой через образы героинь русских сказок художница исследует красоту как дар и испытание.</p>
-          <p>С 2016 по 2020 год Кристина провела более десяти выставок, в том числе персональных. Среди них — <em>Bowie Overlife</em> в культурном пространстве «Лавка-Лавка», <em>Simply Russian</em> в «Мега Химки» и другие.</p>
-          <p>В 2020–2022 годах Кристина создала более 100 иллюстраций для книги Криса Девоншира-Эллиса <em>The Optimistic Kingfisher</em>, изображающих животных, растения и пейзажи Шри-Ланки. В 2024 году иллюстрировала книгу Елизаветы Тюкаемой «Ять».</p>
-          <p>В разные годы Кристина также проводила художественные акции и перформансы. Один из них — «Картина на карантине» (2020): художница прошла по центру Москвы с двухметровым полотном в первые дни самоизоляции.</p>
-          <p>В 2005 году вместе со Свеном Гундлахом Кристина создала инсталляцию «Утроба мечты» для выставки в московском Е.К. АртБюро.</p>
+          <p>В 2005 году вместе со Свеном Гундлахом Кристина создала инсталляцию «Утроба мечты» для выставки в московском Е.К. АртБюро. В разные годы она также проводила художественные акции и перформансы. Один из них — «Картина на карантине» (2020): Кристина прошла по центру Москвы с двухметровым полотном в первые дни самоизоляции.</p>
+          <p>В 2020–2022 годах Кристина создала более 100 иллюстраций для книги Криса Девоншира-Эллиса <em>The Optimistic Kingfisher</em> — животных, растения и пейзажи Шри-Ланки.</p>
         </div>
 
         <div class="press">
@@ -408,12 +376,8 @@
         <h2 class="section-heading">Контакты</h2>
         <div class="contact-list">
           <div class="contact-row">
-            <span class="contact-label">Telegram для связи</span>
+            <span class="contact-label">Telegram</span>
             <a class="contact-link" href="https://t.me/onlinekristina">@onlinekristina</a>
-          </div>
-          <div class="contact-row">
-            <span class="contact-label">Telegram-канал автора</span>
-            <a class="contact-link" href="https://t.me/etoohra">@etoohra</a>
           </div>
           <div class="contact-row">
             <span class="contact-label">E-mail</span>
