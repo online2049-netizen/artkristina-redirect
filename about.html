@@ -35,6 +35,17 @@
   .teaser-pair {gap:10px}
   .gallery-teaser h2 {font-size:21px}
 }
+/* Миниатюры публикаций: переход сразу к статье, без увеличения. */
+.press-card {display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:18px;color:inherit;text-decoration:none}
+.press-copy {min-width:0;overflow-wrap:anywhere}
+.press-thumb {display:block;width:100%;height:auto;aspect-ratio:360/254;object-fit:cover}
+.press-card .press-link {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.press-card:hover .press-link {color:var(--text)}
+.press-card:hover .press-thumb {opacity:.9}
+@media (max-width:600px) {
+  .press-card {grid-template-columns:minmax(88px,30%) minmax(0,1fr);gap:12px;align-items:start}
+  .press-list li {padding:16px 0}
+}
 </style>
 </head>
 <body class="about-page">
@@ -136,7 +147,31 @@
 <h2>«Утроба мечты»</h2>
 <p>В 2005 году вместе со Свеном Гундлахом Кристина создала инсталляцию «Утроба мечты» для выставки в московском Е.К. АртБюро.</p>
 </section></div>
-<section class="press" aria-labelledby="press-heading"><h2 id="press-heading">СМИ об авторе</h2><ul class="press-list"><li><span class="press-source">Афиша.ру · 2026</span><p>Выставка в Москве: Кристина Гундлах, «Красота спасет миф»</p><a class="press-link" href="https://www.afisha.ru/exhibition/kristina-gundlah-krasota-spaset-mif-1017005/">Читать материал →</a></li><li><span class="press-source">Инфо24 · 2026</span><p>«Проклятье красоты»: в Москве откроется выставка о героинях русских сказок</p><a class="press-link" href="https://info24.ru/news/proklyate-krasoty-v-moskve-otkroetsya-vystavka-o-geroinyah-russkih-skazok.html">Читать материал →</a></li><li><span class="press-source">Блокнот.ру · 2026</span><p>Красота — это проклятье? В Москве пройдет необычная выставка живописи</p><a class="press-link" href="https://bloknot.ru/kul-tura/krasota-eto-proklyate-v-moskve-projdet-neobychnaya-vystavka-zhivopisi-1552781.html">Читать материал →</a></li><li><span class="press-source">Культура.РФ · 2023</span><p>Кристина Гундлах среди участников выставочного проекта «Эстетика экологии. Осознанность»</p><a class="press-link" href="https://www.culture.ru/events/3639873/nenoch-iskusstv-v-nemuzeimusora">О проекте →</a></li><li><span class="press-source">Инфо24 · 2020</span><p>«Картина на карантине» — о перформансе Кристины Гундлах в центре Москвы</p><a class="press-link" href="https://info24.ru/news/kartina-na-karantine-hudozhnica-provela-akciju-v-centre-moskvy.html">Читать материал →</a></li><li><span class="press-source">Коммерсантъ Weekend · 2005</span><p>«Утроба мечты» — Свен Гундлах и Кристина Гундлах</p><a class="press-link" href="https://www.kommersant.ru/doc/553669">Читать материал →</a></li><li><span class="press-source">Независимая газета · 2005</span><p>О выставке «Утроба мечты» в Е.К. АртБюро</p><a class="press-link" href="https://www.ng.ru/accent/2005-03-18/14_bond.html">Читать материал →</a></li><li><span class="press-source">Russian Art Archive Network</span><p>«Утроба мечты», Кристина и Свен Гундлах, Е.К. АртБюро, Москва, 2005</p><a class="press-link" href="https://russianartarchive.net/en/catalogue/event/EXTS">Архив проекта →</a></li></ul></section>
+<section class="press" aria-labelledby="press-heading"><h2 id="press-heading">СМИ об авторе</h2><ul class="press-list"><li><a class="press-card" href="https://www.afisha.ru/exhibition/kristina-gundlah-krasota-spaset-mif-1017005/">
+<img class="press-thumb" src="images/press/afisha.webp" width="360" height="254" alt="" loading="lazy" decoding="async">
+<div class="press-copy"><span class="press-source">Афиша.ру · 2026</span><p>Выставка в Москве: Кристина Гундлах, «Красота спасет миф»</p><span class="press-link">Читать материал →</span></div>
+</a></li><li><a class="press-card" href="https://info24.ru/news/proklyate-krasoty-v-moskve-otkroetsya-vystavka-o-geroinyah-russkih-skazok.html">
+<img class="press-thumb" src="images/press/info24.webp" width="360" height="254" alt="" loading="lazy" decoding="async">
+<div class="press-copy"><span class="press-source">Инфо24 · 2026</span><p>«Проклятье красоты»: в Москве откроется выставка о героинях русских сказок</p><span class="press-link">Читать материал →</span></div>
+</a></li><li><a class="press-card" href="https://bloknot.ru/kul-tura/krasota-eto-proklyate-v-moskve-projdet-neobychnaya-vystavka-zhivopisi-1552781.html">
+<img class="press-thumb" src="images/press/bloknot.webp" width="360" height="254" alt="" loading="lazy" decoding="async">
+<div class="press-copy"><span class="press-source">Блокнот.ру · 2026</span><p>Красота — это проклятье? В Москве пройдет необычная выставка живописи</p><span class="press-link">Читать материал →</span></div>
+</a></li><li><a class="press-card" href="https://www.culture.ru/events/3639873/nenoch-iskusstv-v-nemuzeimusora">
+<img class="press-thumb" src="images/press/culture.webp" width="360" height="254" alt="" loading="lazy" decoding="async">
+<div class="press-copy"><span class="press-source">Культура.РФ · 2023</span><p>Кристина Гундлах среди участников выставочного проекта «Эстетика экологии. Осознанность»</p><span class="press-link">О проекте →</span></div>
+</a></li><li><a class="press-card" href="https://info24.ru/news/kartina-na-karantine-hudozhnica-provela-akciju-v-centre-moskvy.html">
+<img class="press-thumb" src="images/press/quarantine.webp" width="360" height="254" alt="" loading="lazy" decoding="async">
+<div class="press-copy"><span class="press-source">Инфо24 · 2020</span><p>«Картина на карантине» — о перформансе Кристины Гундлах в центре Москвы</p><span class="press-link">Читать материал →</span></div>
+</a></li><li><a class="press-card" href="https://www.kommersant.ru/doc/553669">
+<img class="press-thumb" src="images/press/kommersant.webp" width="360" height="254" alt="" loading="lazy" decoding="async">
+<div class="press-copy"><span class="press-source">Коммерсантъ Weekend · 2005</span><p>«Утроба мечты» — Свен Гундлах и Кристина Гундлах</p><span class="press-link">Читать материал →</span></div>
+</a></li><li><a class="press-card" href="https://www.ng.ru/accent/2005-03-18/14_bond.html">
+<img class="press-thumb" src="images/press/ng.webp" width="360" height="254" alt="" loading="lazy" decoding="async">
+<div class="press-copy"><span class="press-source">Независимая газета · 2005</span><p>О выставке «Утроба мечты» в Е.К. АртБюро</p><span class="press-link">Читать материал →</span></div>
+</a></li><li><a class="press-card" href="https://russianartarchive.net/en/catalogue/event/EXTS">
+<img class="press-thumb" src="images/press/raan.webp" width="360" height="254" alt="" loading="lazy" decoding="async">
+<div class="press-copy"><span class="press-source">Russian Art Archive Network</span><p>«Утроба мечты», Кристина и Свен Гундлах, Е.К. АртБюро, Москва, 2005</p><span class="press-link">Архив проекта →</span></div>
+</a></li></ul></section>
 </div></main>
 <dialog id="lightbox" class="lightbox" aria-label="Просмотр фотографий">
 <div class="lightbox-top"><span class="lightbox-title"></span><button class="lightbox-button lightbox-close" type="button" aria-label="Закрыть">×</button></div>
